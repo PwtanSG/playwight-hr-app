@@ -35,6 +35,12 @@ const loginCases = [
     password: "",
     expected: "required",
   },
+  {
+    name: "blank username and password",
+    username: "",
+    password: "",
+    expected: "required",
+  },
 ] as const;
 
 test.describe("OrangeHRM login", () => {
@@ -64,12 +70,26 @@ test.describe("OrangeHRM login", () => {
           await expect(page).toHaveURL(loginUrl);
           break;
 
-        case "required":
+        // case "required":
+        //   await expect(page).toHaveURL(loginUrl);
+        //   await expect(
+        //     page.getByText("Required", { exact: true }),
+        //   ).toBeVisible();
+        //   break;
+
+        case "required": {
+          const expectedCount = [loginCase.username, loginCase.password].filter(
+            (value) => value === "",
+          ).length;
+
+          const requiredMessages = page
+            .getByText("Required", { exact: true })
+            .filter({ visible: true });
+
           await expect(page).toHaveURL(loginUrl);
-          await expect(
-            page.getByText("Required", { exact: true }),
-          ).toBeVisible();
+          await expect(requiredMessages).toHaveCount(expectedCount);
           break;
+        }
       }
       // Add a delay of 2 seconds after each test case to observe the results
       await page.waitForTimeout(2000);
