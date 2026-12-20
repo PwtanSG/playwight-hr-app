@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-
+import { logout } from "./helpers/Auth";
 // Set a slow motion delay of 700 milliseconds for each action to make the test execution more observable
 test.use({
   launchOptions: {
@@ -67,6 +67,7 @@ test.describe("OrangeHRM login", () => {
       switch (loginCase.expected) {
         case "dashboard":
           await expect(page).toHaveURL(/\/dashboard\/index$/);
+          await logout(page);
           break;
 
         case "invalid credentials":
@@ -102,4 +103,6 @@ test.describe("OrangeHRM login", () => {
       await page.waitForTimeout(2000);
     });
   }
+  
 });
+
