@@ -46,8 +46,14 @@ const loginCases = [
 test.describe("OrangeHRM login", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(loginUrl);
+
+    // Verify that the login page is rendered by checking for the presence of the "Login" heading
+    await expect(
+      page.getByRole("heading", { name: "Login", exact: true }),
+    ).toBeVisible();
   });
 
+  // iterate through the loginCases array and create a test for each case
   for (const loginCase of loginCases) {
     test(loginCase.name, async ({ page }) => {
       await page
@@ -77,6 +83,7 @@ test.describe("OrangeHRM login", () => {
         //   ).toBeVisible();
         //   break;
 
+        // these handles 3 cases: blank username, blank password, and blank username and password
         case "required": {
           const expectedCount = [loginCase.username, loginCase.password].filter(
             (value) => value === "",
