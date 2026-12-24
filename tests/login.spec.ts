@@ -45,7 +45,7 @@ const loginCases = [
 
 test.describe("OrangeHRM login", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(loginUrl);
+    await page.goto(loginUrl, { waitUntil: "domcontentloaded" });
 
     // Verify that the login page is rendered by checking for the presence of the "Login" heading
     await expect(
@@ -103,6 +103,4 @@ test.describe("OrangeHRM login", () => {
       await page.waitForTimeout(2000);
     });
   }
-  
 });
-
