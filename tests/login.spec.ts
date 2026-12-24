@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
-import { logout } from "./helpers/Auth";
+import { logout } from "./helpers/auth";
 // Set a slow motion delay of 700 milliseconds for each action to make the test execution more observable
-test.use({
-  launchOptions: {
-    slowMo: 700,
-  },
-});
+// test.use({
+//   launchOptions: {
+//     slowMo: 700,
+//   },
+// });
 
 const loginUrl =
   "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login";

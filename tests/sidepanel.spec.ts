@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { login, logout } from "./helpers/Auth";
+import { login, logout } from "./helpers/auth";
 
 const baseUrl = "https://opensource-demo.orangehrmlive.com/web/index.php";
 
