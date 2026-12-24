@@ -95,7 +95,7 @@ npx playwright test
 ### 4.2 Run All Tests in Google Chrome
 
 ```powershell
-npx playwright test --project="Google Chrome" --headed
+npx playwright test --project="Google Chrome" --headed --workers=1
 ```
 
 ### 4.3 Run All Tests in Headed Mode
