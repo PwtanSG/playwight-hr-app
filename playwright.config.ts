@@ -48,7 +48,8 @@ export default defineConfig({
         viewport: null,
         deviceScaleFactor: undefined, // Required when using ...devices with viewport: null
         launchOptions: {
-          args: ['--start-maximized'],
+          args: ["--start-maximized"],
+          slowMo: isCI ? 100 : 1200,
         },
       },
     },
