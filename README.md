@@ -210,3 +210,6 @@ The uploaded test report is retained for 30 days.
 **URL:** [https://opensource-demo.orangehrmlive.com/](https://opensource-demo.orangehrmlive.com/)
 
 This project is developed for learning, practising and demonstrating automated software testing using Playwright.
+
+## 9. Video recording
+[![Watch the OrangeHRM Playwright demo](./docs/orangehr.png)](https://youtu.be/6JaEa_TPJDw)
