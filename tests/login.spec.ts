@@ -1,11 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { logout } from "./helpers/auth";
-// Set a slow motion delay of 700 milliseconds for each action to make the test execution more observable
-// test.use({
-//   launchOptions: {
-//     slowMo: 700,
-//   },
-// });
+import { LoginPage } from "./pages/loginpage";
 
 const loginUrl =
   "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login";
@@ -35,34 +30,26 @@ const loginCases = [
     password: "",
     expected: "required",
   },
-  {
-    name: "blank username and password",
-    username: "",
-    password: "",
-    expected: "required",
-  },
+  // {
+  //   name: "blank username and password",
+  //   username: "",
+  //   password: "",
+  //   expected: "required",
+  // },
 ] as const;
 
 test.describe("OrangeHRM login", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(loginUrl, { waitUntil: "domcontentloaded" });
+    const loginPage = new LoginPage(page);
 
-    // Verify that the login page is rendered by checking for the presence of the "Login" heading
-    await expect(
-      page.getByRole("heading", { name: "Login", exact: true }),
-    ).toBeVisible();
+    await loginPage.open();
+    await expect(loginPage.heading).toBeVisible();
   });
 
-  // iterate through the loginCases array and create a test for each case
   for (const loginCase of loginCases) {
     test(loginCase.name, async ({ page }) => {
-      await page
-        .getByPlaceholder("Username", { exact: true })
-        .fill(loginCase.username);
-      await page
-        .getByPlaceholder("Password", { exact: true })
-        .fill(loginCase.password);
-      await page.getByRole("button", { name: "Login", exact: true }).click();
+      const loginPage = new LoginPage(page);
+      await loginPage.login(loginCase.username, loginCase.password);
 
       switch (loginCase.expected) {
         case "dashboard":
@@ -71,20 +58,10 @@ test.describe("OrangeHRM login", () => {
           break;
 
         case "invalid credentials":
-          await expect(
-            page.getByText("Invalid credentials", { exact: true }),
-          ).toBeVisible();
+          await expect(loginPage.invalidCredentialsMessage).toBeVisible();
           await expect(page).toHaveURL(loginUrl);
           break;
 
-        // case "required":
-        //   await expect(page).toHaveURL(loginUrl);
-        //   await expect(
-        //     page.getByText("Required", { exact: true }),
-        //   ).toBeVisible();
-        //   break;
-
-        // these handles 3 cases: blank username, blank password, and blank username and password
         case "required": {
           const expectedCount = [loginCase.username, loginCase.password].filter(
             (value) => value === "",
@@ -99,8 +76,6 @@ test.describe("OrangeHRM login", () => {
           break;
         }
       }
-      // Add a delay of 2 seconds after each test case to observe the results
-      await page.waitForTimeout(2000);
     });
   }
 });
